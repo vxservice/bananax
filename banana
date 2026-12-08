@@ -1,0 +1,407 @@
+
+-- 🍌 BANANA X HUB
+-- Sirius Rayfield Gen2 | Version 1.0
+
+local Rayfield = loadstring(game:HttpGet(
+    "https://sirius.menu/gen2"
+))()
+
+local Window = Rayfield:CreateWindow({
+    name = "🍌 Banana X",
+    subtitle = "Version 1.0",
+    sidebarLayout = true,
+
+    theme = "default",
+
+    configuration = {
+        autoSave = false,
+        autoLoad = true,
+        fileName = "BananaX_Config",
+        customFolder = "BananaX"
+    }
+})
+
+-- HOME
+local Home = Window:CreateTab({
+    name = "Home",
+    icon = 4483345998
+})
+
+Home:CreateSection({
+    name = "Welcome"
+})
+
+Home:CreateText({
+    name = "Banana X",
+    text = "Welcome to Banana X Hub! Version 1.0"
+})
+Home:CreateText({
+    name = "Creator",
+    text = "Made by Appleson @ThatHistoryOfBanana"
+})
+-- PLAYER TAB
+local PlayerTab = Window:CreateTab({
+    name = "Player",
+    icon = 4483345998
+})
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Player = Players.LocalPlayer
+
+local function GetHumanoid()
+    local Character = Player.Character
+    return Character and Character:FindFirstChildOfClass("Humanoid")
+end
+
+-- WALKSPEED
+PlayerTab:CreateSection({
+    name = "Walkspeed"
+})
+
+PlayerTab:CreateSlider({
+    name = "Walkspeed",
+    range = {16, 250},
+    increment = 1,
+    value = 16,
+    callback = function(value)
+        local Humanoid = GetHumanoid()
+        if Humanoid then
+            Humanoid.WalkSpeed = value
+        end
+    end
+})
+-- JUMP
+PlayerTab:CreateSection({
+    name = "Jump"
+})
+
+PlayerTab:CreateSlider({
+    name = "Jump Power",
+    range = {0, 250},
+    increment = 1,
+    value = 50,
+    callback = function(value)
+        local Humanoid = GetHumanoid()
+
+        if Humanoid then
+            Humanoid.UseJumpPower = true
+            Humanoid.JumpPower = value
+        end
+    end
+})
+-- FLY
+PlayerTab:CreateSection({
+    name = "Fly"
+})
+
+local Flying = false
+local FlySpeed = 1
+local BodyGyro
+local BodyVelocity
+local FlyConnection
+
+local function StopFly()
+    Flying = false
+
+    if FlyConnection then
+        FlyConnection:Disconnect()
+        FlyConnection = nil
+    end
+
+    if BodyGyro then
+        BodyGyro:Destroy()
+        BodyGyro = nil
+    end
+
+    if BodyVelocity then
+        BodyVelocity:Destroy()
+        BodyVelocity = nil
+    end
+
+    local Humanoid = GetHumanoid()
+    if Humanoid then
+        Humanoid.PlatformStand = false
+    end
+end
+
+local function StartFly()
+    local Character = Player.Character
+    if not Character then return end
+
+    local Root = Character:FindFirstChild("HumanoidRootPart")
+    local Humanoid = GetHumanoid()
+
+    if not Root or not Humanoid then return end
+
+    if BodyGyro then BodyGyro:Destroy() end
+    if BodyVelocity then BodyVelocity:Destroy() end
+
+    BodyGyro = Instance.new("BodyGyro")
+    BodyGyro.P = 9e4
+    BodyGyro.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+    BodyGyro.CFrame = Root.CFrame
+    BodyGyro.Parent = Root
+
+    BodyVelocity = Instance.new("BodyVelocity")
+    BodyVelocity.Velocity = Vector3.zero
+    BodyVelocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+    BodyVelocity.Parent = Root
+
+    Humanoid.PlatformStand = true
+    Flying = true
+
+    FlyConnection = RunService.RenderStepped:Connect(function()
+        if not Flying or not Root.Parent then
+            StopFly()
+            return
+        end
+
+        local Camera = workspace.CurrentCamera
+        local Direction = Vector3.zero
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+            Direction += Camera.CFrame.LookVector
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+            Direction -= Camera.CFrame.LookVector
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+            Direction -= Camera.CFrame.RightVector
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+            Direction += Camera.CFrame.RightVector
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+            Direction += Vector3.yAxis
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+            Direction -= Vector3.yAxis
+        end
+
+        BodyGyro.CFrame = Camera.CFrame
+
+        BodyVelocity.Velocity =
+            Direction.Magnitude > 0
+            and Direction.Unit * (FlySpeed * 50)
+            or Vector3.zero
+    end)
+end
+
+PlayerTab:CreateSlider({
+    name = "Fly Speed",
+    range = {1, 250},
+    increment = 1,
+    value = 1,
+    callback = function(value)
+        FlySpeed = value
+    end
+})
+
+PlayerTab:CreateToggle({
+    name = "Enable Fly",
+    value = false,
+    callback = function(value)
+        if value then
+            StartFly()
+        else
+            StopFly()
+        end
+    end
+})
+
+Player.CharacterAdded:Connect(function()
+    StopFly()
+end)
+
+-- ADMIN
+local Admin = Window:CreateTab({
+    name = "Admin",
+    icon = 4483345998
+})
+
+Admin:CreateSection({
+    name = "Admin Scripts"
+})
+
+Admin:CreateButton({
+    name = "Infinite Yield",
+    callback = function()
+        loadstring(game:HttpGet(('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'),true))()
+    end
+})
+
+-- GAMES
+local Games = Window:CreateTab({
+    name = "Games",
+    icon = 4483345998
+})
+
+Games:CreateSection({
+    name = "Murder Mystery 2"
+})
+
+Games:CreateButton({
+    name = "Vertex MM2",
+    callback = function()
+        loadstring(game:HttpGet('https://raw.smokingscripts.org/vertex.lua'))()
+    end
+})
+
+Games:CreateSection({
+    name = "Ragdoll Engine"
+})
+Games:CreateButton({
+    name = "System Broken",
+    callback = function()
+        loadstring(game:HttpGet("https://scriptblox.com/raw/Ragdoll-Engine-BEST-SCRIPT-WORKING-SystemBroken-7544"))()
+    end
+})
+Games:CreateSection({
+    name = "Rob it"
+})
+
+Games:CreateButton({
+    name = "RobIt",
+    callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/gumanba/Scripts/main/ROBIT"))()
+    end
+})
+Games:CreateButton({
+    name = "XVC Hub",
+    callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/XVCHub/Games/main/robit"))()
+    end
+})
+Games:CreateSection({
+    name = "Driving Empire"
+})
+
+Games:CreateButton({
+    name = "Mystrix Hub",
+    callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/mystrix-hub/refs/heads/main/loader"))()
+    end
+})
+
+-- TROLL
+local Troll = Window:CreateTab({
+    name = "Troll",
+    icon = 4483345998
+})
+
+Troll:CreateSection({
+    name = "Troll Scripts"
+})
+
+Troll:CreateButton({
+    name = "Ultimate Fling",
+    callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/K1LAS1K/Ultimate-Fling-GUI/main/flingscript.lua"))()
+    end
+})
+
+-- TOOLS
+local TK = Window:CreateTab({
+    name = "Tools",
+    icon = 4483345998
+})
+
+TK:CreateSection({
+    name = "Tools"
+})
+
+TK:CreateButton({
+    name = "Telekinesis",
+    callback = function()    
+        loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Fe-Telekinesis-V5-21542"))()
+    end
+})
+
+-- SETTINGS
+local Settings = Window:CreateTab({
+    name = "Settings",
+    icon = 4483345998
+})
+
+Settings:CreateSection({
+    name = "Preferences"
+})
+
+Settings:CreateButton({
+    name = "Rejoin",
+    callback = function()
+        local TeleportService =
+            game:GetService("TeleportService")
+
+        local Players =
+            game:GetService("Players")
+
+        TeleportService:Teleport(
+            game.PlaceId,
+            Players.LocalPlayer
+        )
+    end
+})
+
+
+Settings:CreateSection({
+    name = "Appearance"
+})
+
+local selectedTheme = "default"
+
+Settings:CreateDropdown({
+    name = "Change Theme",
+    options = {
+        "default",
+        "cobalt",
+        "ember",
+        "amethyst",
+        "frost",
+        "rose"
+    },
+    value = "default",
+    flag = "BananaXTheme",
+    callback = function(option)
+        selectedTheme = option
+        Window:ChangeTheme(option)
+    end
+})
+
+Settings:CreateButton({
+    name = "Save Selected Theme",
+    callback = function()
+        Window:Save()
+    end
+})
+
+Settings:CreateButton({
+    name = "Don't Save Theme",
+    callback = function()
+        -- Leave the saved configuration unchanged.
+    end
+})
+
+
+-- UPDATES
+local Updates = Window:CreateTab({
+    name = "Updates",
+    icon = 4483345998
+})
+
+Updates:CreateSection({
+    name = "Changelog"
+})
+
+Updates:CreateText({
+    name = "Version 1.0",
+    text = "Initial Banana X release!"
+})
