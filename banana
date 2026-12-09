@@ -290,7 +290,12 @@ Games:CreateButton({
         loadstring(game:HttpGet("https://raw.githubusercontent.com/ummarxfarooq/mystrix-hub/refs/heads/main/loader"))()
     end
 })
-
+Games:CreateButton({
+    name = "Speed Changer",
+    callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/Aoruen/Roblox-Stuff/refs/heads/main/Universal%20Car%20Tuner.lua'))()
+    end
+})
 -- TROLL
 local Troll = Window:CreateTab({
     name = "Troll",
