@@ -322,13 +322,21 @@ Troll:CreateSection({
 Troll:CreateButton({
     name = "Ultimate Fling",
     callback = function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/K1LAS1K/Ultimate-Fling-GUI/main/flingscript.lua"))()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/sypcerr/scripts/refs/heads/main/UFGUI", true))()
     end
 })
+
 Troll:CreateButton({
     name = "Animation Pack",
     callback = function()
         loadstring(game:HttpGet("https://vexroscripts.com.tr/vexroemotes.luau"))()
+    end
+})
+
+Troll:CreateButton({
+    name = "Tall",
+    callback = function()
+        loadstring(game:HttpGet(('https://pastebin.com/raw/jHPRFVhw'),true))()
     end
 })
 
@@ -341,7 +349,12 @@ local TK = Window:CreateTab({
 TK:CreateSection({
     name = "Tools"
 })
-
+TK:CreateButton({
+    name = "Telekinesis BEST",
+    callback = function()    
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/skibicumrocket/piss-monster/refs/heads/main/telekines.txt'))()
+    end
+})
 TK:CreateButton({
     name = "Telekinesis",
     callback = function()    
