@@ -237,7 +237,12 @@ Admin:CreateButton({
         loadstring(game:HttpGet(('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'),true))()
     end
 })
-
+Admin:CreateButton({
+    name = "Nameless Admin",
+    callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source'))()
+    end
+})
 -- GAMES
 local Games = Window:CreateTab({
     name = "Games",
@@ -249,9 +254,17 @@ Games:CreateSection({
 })
 
 Games:CreateButton({
-    name = "Vertex MM2",
+    name = "Vertex",
     callback = function()
         loadstring(game:HttpGet('https://raw.smokingscripts.org/vertex.lua'))()
+    end
+})
+Games:CreateButton({
+    name = "Project Abyss",
+    callback = function()
+        pcall(function() loadstring(game:HttpGet("https://scriptblox.com/ingest/clientv2.lua"))("proj_a6af36dd3108", "1.0.0", false) end)
+
+loadstring(game:HttpGet("https://flowauth.net/v1/loaders/projectabyss.lua"))()
     end
 })
 
