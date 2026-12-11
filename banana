@@ -345,7 +345,7 @@ TK:CreateSection({
 TK:CreateButton({
     name = "Telekinesis",
     callback = function()    
-        loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Fe-Telekinesis-V5-21542"))()
+        loadstring(game:HttpGet("https://scriptblox.com/raw/Fe-Telekinises-Gun_343"))()
     end
 })
 
